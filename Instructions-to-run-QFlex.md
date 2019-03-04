@@ -70,11 +70,22 @@ DEFINES += FLEXUS_TARGET_IS(ARM) CONFIG_EXTSNAP CONFIG_FLEXUS PRINT_MMU_STAGES
             * Command: `/usr/bin/make`  
             * Arguments: `clean`  
             * Working Diretory: `<qflex-dir>/qemu/`
+* Run Settings
+    * Run
+        * Run configuration -> Add -> Eustom Executable
+        * Executable : `<qflex-dir>/qemu/aarch64-softmmu/qemu-system-aarch64`
+        * Command line arguments : `-machine virt -cpu cortex-a57 -smp 1 -m 2000 -global virtio-blk-device.scsi=off -device virtio-scsi-device,id=scsi -rtc driftfix=slew -nographic -drive if=none,file=$QFLEX/images/ubuntu16/ubuntu.qcow2,id=hd0  -pflash $QFLEX/images/ubuntu16/flash0.img -pflash $QFLEX/images/ubuntu16/flash1.img -device scsi-hd,drive=hd0 -device virtio-scsi-device -netdev user,id=net1,hostfwd=tcp::2220-:22 -device virtio-net-device,mac=52:54:00:00:02:12,netdev=net1  -accel tcg,thread=single`  
+        * Working directory : `<qflex-dir>/qemu/`  
+        * Run in terminal [x]
+    * Run Environment
+        * Add : 
+            * <VARIABLE> `QFLEX`
+            * <VALUE> `<qflex-dir>/`
 4. Tools -> Options -> Build & Run
 Uncheck following  
 * [ ] Always build project before deploying it
 * [ ] always deploy project before running it
-5. Help -> About Plugins
+. Help -> About Plugins
 * [ ] ClangCodeModel
 * [ ] ClangTools
 * [x] Cppcheck (experimental)
