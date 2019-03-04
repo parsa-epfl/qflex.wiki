@@ -70,3 +70,11 @@ DEFINES += FLEXUS_TARGET_IS(ARM) CONFIG_EXTSNAP CONFIG_FLEXUS PRINT_MMU_STAGES
             * Command: `/usr/bin/make`  
             * Arguments: `clean`  
             * Working Diretory: `<qflex-dir>/qemu/`
+4. Tools -> Options -> Build & Run
+Uncheck following  
+* [ ] Always build project before deploying it
+* [ ] always deploy project before running it
+5. Help -> About Plugins
+* [ ] ClangCodeModel
+* [ ] ClangTools
+* [x] Cppcheck (experimental)
