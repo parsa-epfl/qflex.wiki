@@ -13,6 +13,13 @@ This will walk you through to run QFlex:
 4. (optional) Get ARM Ubuntu server image    
 `cd ../images && git checkout arm && git ifs fetch && git ifs pull`)
 
+## Getting QEMU dependencies
+Follow instructions in the following guides:  
+http://qemu-project.org/Hosts/Linux  
+http://qemu-project.org/Hosts/Mac  
+http://qemu-project.org/Hosts/W32  
+
+
 ## Running QEMU with Qt Creator
 
 1. Create a Project
@@ -42,3 +49,24 @@ for(file, HEADERS):!contains(INCLUDEPATH, $$dirname(file)):message($$dirname(fil
 
 DEFINES += FLEXUS_TARGET_IS(ARM) CONFIG_EXTSNAP CONFIG_FLEXUS PRINT_MMU_STAGES
 ```
+3. Configure Project -> Build & Run
+* Build Settings
+    * **General**  
+        * Shadow build: [ ]  
+        * Build Directory: /  
+    * **Build Steps**  
+        * Remove current items  
+        * Add Build Step -> Custom Process Step  
+            * Command: `<qflex-dir>/qemu/configure`  
+            * Arguments: `--target-list=aarch64-softmmu --python=/usr/bin/python2`  
+            * Working Diretory: `<qflex-dir>/qemu/`  
+        * Add Build Step -> Custom Process Step  
+            * Command: `/usr/bin/make`  
+            * Arguments: `-j7`  
+            * Working Diretory: `<qflex-dir>/qemu/`  
+    * **Clean Steps**
+        * Remove current item  
+        * Add Build Step -> Custom Process 
+            * Command: `/usr/bin/make`  
+            * Arguments: `clean`  
+            * Working Diretory: `<qflex-dir>/qemu/`
