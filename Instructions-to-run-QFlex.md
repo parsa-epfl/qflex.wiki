@@ -11,7 +11,7 @@ This will walk you through to run QFlex:
 `cd ../flexus && git checkout validation`  
 `cd ../libqflex && git checkout timing`  
 4. (optional) Get ARM Ubuntu server image    
-`cd ../images && git checkout arm && git ifs fetch && git ifs pull`)
+`cd ../images && git checkout arm && git lfs fetch && git lfs pull`)
 
 ## Getting QEMU dependencies
 Follow instructions in the following guides:  
