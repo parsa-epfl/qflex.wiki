@@ -89,3 +89,14 @@ Uncheck following
 * [ ] ClangCodeModel
 * [ ] ClangTools
 * [x] Cppcheck (experimental)
+
+## Fix compiling errors
+
+For Ubuntu 18.04 : 
+in qemu/util/memfd.c#L37:
+
+```
+-static int memfd_create(const char *name, unsigned int flags)
++int memfd_create(const char *name, unsigned int flags)
+```
+```
