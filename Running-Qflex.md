@@ -1,6 +1,5 @@
 # Running QFlex in multi-nodes
 
-
 In this case, QFlex is meant to be running in a virtual cluster on the same host.
 For this reason, the first step is to build QFlex with appropriate features, then to build a virtual network inside the host machine, to finally add the guest instance to the virtual network.
 
@@ -48,11 +47,57 @@ iptables -I FORWARD -o br0 -j ACCEPT
 ```
 
 ## Starting the SyncServer
+The SyncServer code source find itself in the `[QFLEX ROOT]/libqflex/multi-nodes` directory. Foremost, compile the code source onto a binary.
+```bash
+cargo build --release
+```
+
+Then start the server on your host.
+```bash
+[MULTI-NODES ROOT]/target/release/multi-node -m -f [SOCKET PATH] -n [NB OF SLAVE] -b [BUDGET]
+```
+- `-m` indicate a master type instance
+- `-f` a location to create a UNIX-type socket
+- `-n` the number of QFlex slave expected
+- `-b` a budget/quantum quantity.
+
+## Starting QFlex instances
+According to the number of QFlex instances expected, start your guest machine with your usual parameter, with the following device and network configuration.
+
+```bash
+-netdev bridge,br=br0,id=hn1
+-device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
+-multinode slave-idx=[SLAVE ID],socket-path=[SOCKET PATH],start=[AUTOSTART]
+
+# The MAC adress choosen above should be unique for each guest machine and follow the Administratively Assigned (AAI) convention
+# see: https://en.wikipedia.org/wiki/MAC_address#IEEE_802c_local_MAC_address_usage
+
+# Exemple
+ sudo [QFLEX ROOT]/qemu/build/qemu-system-aarch64 --cpu max \
+ -machine virt,gic-version=3 \
+ -smp 1 -m 4G -rtc clock=vm \
+ -drive file=images/qemu-efi.img,format=raw,if=pflash,readonly=on \
+ -drive file=images/varstore.qcow2,if=pflash,readonly=on \
+ -drive file=images/root.qcow2.base2,format=qcow2,if=virtio \
+ -object rng-random,filename=/dev/urandom,id=rng0 \
+ -device virtio-rng-pci,rng=rng0 \
+
+ -netdev bridge,br=br0,id=hn1
+ -device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
+ -multinode slave-idx=0,socket-path=/tmp/qflex,start=off \
+
+ -icount shift=0,sleep=on,align=off \
+ -nographic
+```
+
+- `[SLAVE ID]` is a unique identifier for your salve
+- `[SOCKET PATH]` the *same* socket that was opened by the server
+- `[AUTOSTART]` a switch with value `on` or `off`. The former start to consume the budget right after the initial connection with the SyncServer.
 
 
-
-
-
-
+## Interacting with QFlex instance's behaviour
+To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, two additional commands were implemented.
+- `savevm-externale [NAME]`: Save an incremental snapshot of the running machine
+- `multinodes-start`/`multinodes-stop`: Start or stop consuming the budget, required if `start=off` was passed for arguments.
 
 
