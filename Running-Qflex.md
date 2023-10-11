@@ -10,21 +10,30 @@ Requirements:
 
 ## Building QFlex using NixOS
 
-[NixOS](https://nixos.org/) is a platform that allows reproducible builds and deployments such as you won't need to manage any dependencies for running QFlex.
+[NixOS](https://nixos.org/) is a platform that allows reproducible builds and deployments such as you won't need to manage any dependencies for running QFlex. 
 
-To install nix, and enable Nix Flakes (5 minutes):
+Please first clone the qflex main respository (at the moment all branches of `qflex`, `libqflex`, `flexus`, `qemu` need to checkout to `qflex-8.0`):
+```
+git clone https://github.com/parsa-epfl/qflex.git
+cd qflex
+git submodule update --init
+```
+
+To install nix, and enable Nix Flakes (~1 minute):
 ```
 sh <(curl -L https://nixos.org/nix/install) --daemon # install nix
 Welcome to the Multi-User Nix Installation
 ...
 Would you like to see a more detailed list of what I will do?
 [y/n] n
+...
 Can I use sudo?
 [y/n] y
 ... nixbldXX users ...
 Ready to continue?
 [y/n] y
-
+...
+Alright! We're done!
 ```
 
 Finally, to enable Nix Flakes:
