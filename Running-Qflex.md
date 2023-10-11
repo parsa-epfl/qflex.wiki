@@ -42,8 +42,9 @@ mkdir -p ~/.config/nix && echo "experimental-features = nix-command flakes" >> ~
 ```
 
 
-Finally you can enter the nix environment with: `nix develop -i -k HOME` inside the `qflex` folder, there you build qemu with:
+Finally you can enter the nix environment and start building QEMU:
 ```
+nix develop -i -k HOME # Entered the enviroment
 cd qemu 
 ./configure --target-list=aarch64-softmmu --enable-qflex --enable-snapext --enable-capstone --enable-multinode
 make -j12
@@ -51,7 +52,10 @@ make -j12
 
 And to build both QFlex Timing and Trace simulators:
 ```
-cd ../flexus
+cd ../libqflex/qflex-trace
+make
+cd ../../
+cd flexus
 mkdir build && cd build
 cmake -DSIMULATOR=KeenKraken .. && make -j12
 cmake -DSIMULATOR=KnottyKraken.Boom .. && make -j12 
