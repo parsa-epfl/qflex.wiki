@@ -38,7 +38,12 @@ Always make sure to be inside the nix environment running `cmake` or `./configur
 Notes:
 - `-i` = `--ignore-environment`: Clear the entire environment (except those specified with --keep), it won't try to parse any local packages and libraries.
 - `-k` NAME = `--keep`: Keep the environment variable name.
-
+- `--enable-snapext` is for allowing QEMU to save incremental and external snapshots, check SMARTS methodology for more details.
+- `--enable-multinode` is for allowing two or more QEMU instances to advance in sychronicity in the notion of time.
+- `--enable-qflex` is for building QEMU modifications allowing to run with the simulator attached.
+- `--enable-capstone` is for QEMU and QFlex to use capstone when logging executed instructions type.
+- `KeenKraken` is our QFlex Trace simulator.
+- `KnottyKraken.Boom` is our QFlex Timing simulator.
 
 ## Building virtual network
 The network build for this purpose is a simple [star topology network](https://en.wikipedia.org/wiki/Star_network), as in the following figure. The next point are to be executed on the host machine.
