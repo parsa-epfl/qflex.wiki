@@ -8,12 +8,37 @@ Requirements:
 * iproute2 is installed
 * Being inside the Nix environment
 
-## Building QFlex
-The project have to be built with the `multinode`, `snapvm-external` support. To proceed, enter the `qemu` directory,
-```bash
+## Building QFlex using NixOS
+
+[NixOS](https://nixos.org/) is a platform that allows reproducible builds and deployments such as you won't need to manage any dependencies for running QFlex.
+
+To install nix, and enable Nix Flakes:
+```
+sh <(curl -L https://nixos.org/nix/install) --daemon # install nix
+mkdir -p ~/.config/nix && echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+```
+
+Finally you can enter the nix environment with: `nix develop -i -k HOME` inside the `qflex` folder, there you build qemu with:
+```
+cd qemu 
 ./configure --target-list=aarch64-softmmu --enable-qflex --enable-snapext --enable-capstone --enable-multinode
 make -j12
 ```
+
+And to build both QFlex Timing and Trace simulators:
+```
+cd ../flexus
+mkdir build && cd build
+cmake -DSIMULATOR=KeenKraken .. && make -j12
+cmake -DSIMULATOR=KnottyKraken.Boom .. && make -j12 
+``` 
+
+Always make sure to be inside the nix environment running `cmake` or `./configure` and building `make -jX`.
+
+Notes:
+- `-i` = `--ignore-environment`: Clear the entire environment (except those specified with --keep), it won't try to parse any local packages and libraries.
+- `-k` NAME = `--keep`: Keep the environment variable name.
+
 
 ## Building virtual network
 The network build for this purpose is a simple [star topology network](https://en.wikipedia.org/wiki/Star_network), as in the following figure. The next point are to be executed on the host machine.
@@ -99,5 +124,6 @@ According to the number of QFlex instances expected, start your guest machine wi
 To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, two additional commands were implemented.
 - `savevm-externale [NAME]`: Save an incremental snapshot of the running machine
 - `multinodes-start`/`multinodes-stop`: Start or stop consuming the budget, required if `start=off` was passed for arguments.
+
 
 
