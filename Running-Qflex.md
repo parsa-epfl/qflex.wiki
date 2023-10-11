@@ -12,11 +12,26 @@ Requirements:
 
 [NixOS](https://nixos.org/) is a platform that allows reproducible builds and deployments such as you won't need to manage any dependencies for running QFlex.
 
-To install nix, and enable Nix Flakes:
+To install nix, and enable Nix Flakes (5 minutes):
 ```
 sh <(curl -L https://nixos.org/nix/install) --daemon # install nix
+Welcome to the Multi-User Nix Installation
+...
+Would you like to see a more detailed list of what I will do?
+[y/n] n
+Can I use sudo?
+[y/n] y
+... nixbldXX users ...
+Ready to continue?
+[y/n] y
+
+```
+
+Finally, to enable Nix Flakes:
+```
 mkdir -p ~/.config/nix && echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 ```
+
 
 Finally you can enter the nix environment with: `nix develop -i -k HOME` inside the `qflex` folder, there you build qemu with:
 ```
