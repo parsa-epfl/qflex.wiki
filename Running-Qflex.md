@@ -140,7 +140,7 @@ According to the number of QFlex instances expected, start your guest machine wi
  -smp 1 -m 4G -rtc clock=vm \
  -drive file=images/qemu-efi.img,format=raw,if=pflash,readonly=on \
  -drive file=images/varstore.qcow2,if=pflash,readonly=on \
- -drive file=images/root.qcow2.base2,format=qcow2,if=virtio \
+ -drive file=images/root.qcow2,format=qcow2,if=virtio \
  -object rng-random,filename=/dev/urandom,id=rng0 \
  -device virtio-rng-pci,rng=rng0 \
 
