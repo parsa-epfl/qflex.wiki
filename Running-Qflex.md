@@ -20,7 +20,7 @@ git submodule update --init
 ```
 
 To install nix, and enable Nix Flakes (~1 minute):
-```
+```bash
 sh <(curl -L https://nixos.org/nix/install) --daemon # install nix
 Welcome to the Multi-User Nix Installation
 ...
@@ -37,13 +37,14 @@ Alright! We're done!
 ```
 
 Finally, to enable Nix Flakes:
-```
-mkdir -p ~/.config/nix && echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+```bash
+mkdir -p ~/.config/nix
+echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 ```
 
 
-Finally you can enter the nix environment and start building QEMU:
-```
+Finally, you can enter the nix environment and start building QEMU:
+```bash
 nix develop -i -k HOME # Entered the enviroment
 cd qemu 
 ./configure --target-list=aarch64-softmmu --enable-qflex --enable-snapext --enable-capstone --enable-multinode
@@ -51,7 +52,7 @@ make -j12
 ```
 
 And to build both QFlex Timing and Trace simulators:
-```
+```bash
 cd ../libqflex/qflex-trace
 make
 cd ../../
@@ -93,7 +94,7 @@ To allow QFlex to freely access the bridge as well as connecting itself the devi
 ```bash
 allow br0
 ```  
-The file can be found in the following  directory:
+The file can be found in the following directory:
 1. `/etc/qemu/bridge.conf` if you're running a globally installed QEMU/QFlex
 2. `[QFLEX ROOT]/qemu/build/qemu-bundle/usr/local/etc/bridge.conf` if you're running a locally compiled version of QFlex
 
@@ -127,8 +128,11 @@ According to the number of QFlex instances expected, start your guest machine wi
 -device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
 -multinode slave-idx=[SLAVE ID],socket-path=[SOCKET PATH],start=[AUTOSTART]
 
-# The MAC adress choosen above should be unique for each guest machine and follow the Administratively Assigned (AAI) convention
+##################################################################################
+# The MAC adress choosen above HAVE TO BE UNIQUE FOR EACH GUEST MACHINE 
+# and follow the Administratively Assigned (AAI) convention
 # see: https://en.wikipedia.org/wiki/MAC_address#IEEE_802c_local_MAC_address_usage
+##################################################################################
 
 # Exemple
  sudo [QFLEX ROOT]/qemu/build/qemu-system-aarch64 --cpu max \
@@ -152,8 +156,15 @@ According to the number of QFlex instances expected, start your guest machine wi
 - `[SOCKET PATH]` the *same* socket that was opened by the server
 - `[AUTOSTART]` a switch with value `on` or `off`. The former start to consume the budget right after the initial connection with the SyncServer.
 
+### Configuring QFlex instance's IP network configuration
+Previously, the MAC address was configured though QEMU CLI. The IP address of each guest instances have to setted up manually, with the following command
+```bash
+ip addr add [INSTANCE IP]/[MASK] dev etho
+ip link set eth0 up
+```
+Where [INSTANCE IP]/[MASK] is a valid and unique address that belong to the same network as the bridge `br0`
 
-## Interacting with QFlex instance's behaviour
+### Interacting with QFlex instance's behaviour
 To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, two additional commands were implemented.
 - `savevm-externale [NAME]`: Save an incremental snapshot of the running machine
 - `multinodes-start`/`multinodes-stop`: Start or stop consuming the budget, required if `start=off` was passed for arguments.
