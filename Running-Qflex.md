@@ -103,7 +103,8 @@ To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From t
 
 ### Loading a snapshot in Trace mode
 
-To run 
+Here we will run QEMU with the argumnets necessary to do trace based simulation. Please change `[NAME]` to match previously saved snapshot:
+ 
 ```
 QFLEX_ROOT=<Here get QFlex path>
 HOST_SSH_PORT=2245
@@ -119,6 +120,7 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -plugin $QFLEX_ROOT/libqflex/qflex-trace/libqflex-trace.so",
  -icount shift=0,sleep=on,align=off \
  -snapvm-external \
+ -loadvm-external [NAME] \
  -nographic
 ```
 
