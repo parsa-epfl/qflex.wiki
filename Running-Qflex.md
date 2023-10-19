@@ -1,4 +1,4 @@
-# Running QFlex in multi-nodes
+# Running QFlex
 
 In this case, QFlex is meant to be running in a virtual cluster on the same host.
 For this reason, the first step is to build QFlex with appropriate features, then to build a virtual network inside the host machine, to finally add the guest instance to the virtual network.
@@ -75,53 +75,27 @@ Notes:
 - `KnottyKraken.Boom` is our QFlex Timing simulator.
 
 ## Starting QFlex instances
-According to the number of QFlex instances expected, start your guest machine with your usual parameter, with the following device and network configuration.
 
-```bash
--netdev bridge,br=br0,id=hn1
--device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
--multinode slave-idx=[SLAVE ID],socket-path=[SOCKET PATH],start=[AUTOSTART]
+### Exemple
+Here we will start a QEMU instance with 1 CPU and 4GB of RAM.
 
-##################################################################################
-# The MAC adress choosen above HAVE TO BE UNIQUE FOR EACH GUEST MACHINE 
-# and follow the Administratively Assigned (AAI) convention
-# see: https://en.wikipedia.org/wiki/MAC_address#IEEE_802c_local_MAC_address_usage
-##################################################################################
-
-# Exemple
- sudo [QFLEX ROOT]/qemu/build/qemu-system-aarch64 --cpu max \
+```
+QFLEX_ROOT=<Here get QFlex path>
+HOST_SSH_PORT=2245
+$QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -machine virt,gic-version=3 \
  -smp 1 -m 4G -rtc clock=vm \
- -drive file=images/qemu-efi.img,format=raw,if=pflash,readonly=on \
- -drive file=images/varstore.qcow2,if=pflash,readonly=on \
- -drive file=images/root.qcow2,format=qcow2,if=virtio \
- -object rng-random,filename=/dev/urandom,id=rng0 \
- -device virtio-rng-pci,rng=rng0 \
-
- -netdev bridge,br=br0,id=hn1
- -device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
- -multinode slave-idx=0,socket-path=/tmp/qflex,start=off \
-
+ -drive file=$QFLEX_ROOT/images/qemu-efi.img,format=raw,if=pflash,readonly=on \
+ -drive file=$QFLEX_ROOT/images/varstore.qcow2,if=pflash,readonly=on \
+ -drive file=$QFLEX_ROOT/images/root.qcow2,format=qcow2,if=virtio \
+ -device", "virtio-net-device,netdev=net1",
+ -netdev", "user,id=net1,hostfwd=tcp::$HOST_SSH_PORT-:22",
  -icount shift=0,sleep=on,align=off \
+ -snapvm-external \
  -nographic
 ```
 
-- `[SLAVE ID]` is a unique identifier for your salve
-- `[SOCKET PATH]` the *same* socket that was opened by the server
-- `[AUTOSTART]` a switch with value `on` or `off`. The former start to consume the budget right after the initial connection with the SyncServer.
-
-### Configuring QFlex instance's IP network configuration
-Previously, the MAC address was configured though QEMU CLI. The IP address of each guest instances have to setted up manually, with the following command
-```bash
-ip addr add [INSTANCE IP]/[MASK] dev etho
-ip link set eth0 up
-```
-Where [INSTANCE IP]/[MASK] is a valid and unique address that belong to the same network as the bridge `br0`
-
 ### Interacting with QFlex instance's behaviour
-To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, two additional commands were implemented.
-- `savevm-externale [NAME]`: Save an incremental snapshot of the running machine
-- `multinodes-start`/`multinodes-stop`: Start or stop consuming the budget, required if `start=off` was passed for arguments.
 
-
-
+To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, one key additional commands was implemented.
+- `savevm-external [NAME]`: Save an incremental snapshot of the running machine
