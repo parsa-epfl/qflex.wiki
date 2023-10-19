@@ -1,0 +1,1 @@
+We have implemented features require to synchronize two QEMU instances.
