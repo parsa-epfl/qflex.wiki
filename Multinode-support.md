@@ -72,9 +72,6 @@ According to the number of QFlex instances expected, start your guest machine wi
  -drive file=images/qemu-efi.img,format=raw,if=pflash,readonly=on \
  -drive file=images/varstore.qcow2,if=pflash,readonly=on \
  -drive file=images/root.qcow2,format=qcow2,if=virtio \
- -object rng-random,filename=/dev/urandom,id=rng0 \
- -device virtio-rng-pci,rng=rng0 \
-
  -netdev bridge,br=br0,id=hn1
  -device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
  -multinode slave-idx=0,socket-path=/tmp/qflex,start=off \
