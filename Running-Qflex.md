@@ -143,10 +143,11 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -drive file=$QFLEX_ROOT/images/root.qcow2,format=qcow2,if=virtio \
  -device virtio-net-device,netdev=net1 \
  -netdev user,id=net1,hostfwd=tcp::$HOST_SSH_PORT-:22 \
- -qflex mode=timing,core-count=1,$QFLEX_ROOT/flexus/build/libKeenKraken.so,sim-config-path=$QFLEX_ROOT/flexus/user_postloa,debug=dev \
  -icount shift=0,sleep=on,align=off \
  -snapvm-external \
  -loadvm-external [NAME] \
+ -qflex mode=timing,core-count=1,$QFLEX_ROOT/flexus/build/libKeenKraken.so,sim-config-path=$QFLEX_ROOT/flexus/user_postloa,debug=dev \
+ -d nochain -singlestep \
  -nographic
 ```
 Once you have saved the snapshot 
