@@ -74,9 +74,9 @@ Notes:
 - `KeenKraken` is our QFlex Trace simulator.
 - `KnottyKraken.Boom` is our QFlex Timing simulator.
 
-## Starting QFlex instances
+## Running a QFlex simulation
 
-### Exemple
+### Starting QEMU
 Here we will start a QEMU instance with 1 CPU and 4GB of RAM.
 
 ```
@@ -88,14 +88,39 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -drive file=$QFLEX_ROOT/images/qemu-efi.img,format=raw,if=pflash,readonly=on \
  -drive file=$QFLEX_ROOT/images/varstore.qcow2,if=pflash,readonly=on \
  -drive file=$QFLEX_ROOT/images/root.qcow2,format=qcow2,if=virtio \
- -device", "virtio-net-device,netdev=net1",
- -netdev", "user,id=net1,hostfwd=tcp::$HOST_SSH_PORT-:22",
+ -device virtio-net-device,netdev=net1 \
+ -netdev user,id=net1,hostfwd=tcp::$HOST_SSH_PORT-:22 \
  -icount shift=0,sleep=on,align=off \
  -snapvm-external \
  -nographic
 ```
 
-### Interacting with QFlex instance's behaviour
+### Snapshot for Trace
 
+After you have brought start running your workload, you can interacting with QEMU in order to save a snapshot:
 To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, one key additional commands was implemented.
 - `savevm-external [NAME]`: Save an incremental snapshot of the running machine
+
+### Loading a snapshot in Trace mode
+
+To run 
+```
+QFLEX_ROOT=<Here get QFlex path>
+HOST_SSH_PORT=2245
+$QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
+ -machine virt,gic-version=3 \
+ -smp 1 -m 4G -rtc clock=vm \
+ -drive file=$QFLEX_ROOT/images/qemu-efi.img,format=raw,if=pflash,readonly=on \
+ -drive file=$QFLEX_ROOT/images/varstore.qcow2,if=pflash,readonly=on \
+ -drive file=$QFLEX_ROOT/images/root.qcow2,format=qcow2,if=virtio \
+ -device virtio-net-device,netdev=net1 \
+ -netdev user,id=net1,hostfwd=tcp::$HOST_SSH_PORT-:22 \
+ -qflex mode=trace,core-count=1,sim-path=$QFLEX_ROOT/flexus/build/libKeenKraken.so,sim-config-path=$QFLEX_ROOT/flexus/user_postload,debug=dev \
+ -plugin $QFLEX_ROOT/libqflex/qflex-trace/libqflex-trace.so",
+ -icount shift=0,sleep=on,align=off \
+ -snapvm-external \
+ -nographic
+```
+
+
+### Snapshot for Timing
