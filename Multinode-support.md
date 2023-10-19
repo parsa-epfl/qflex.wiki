@@ -75,7 +75,6 @@ According to the number of QFlex instances expected, start your guest machine wi
  -netdev bridge,br=br0,id=hn1
  -device virtio-net,netdev=hn1,mac=e6:c8:ff:09:76:9c
  -multinode slave-idx=0,socket-path=/tmp/qflex,start=off \
-
  -icount shift=0,sleep=on,align=off \
  -nographic
 ```
