@@ -97,14 +97,17 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
 
 ### Snapshot for Trace
 
-After you have brought start running your workload, you can interacting with QEMU in order to save a snapshot:
+Once your workload is in the middle of execution, you can interacting with QEMU in order to save a snapshot.
+
 To access the QEMU prompt of any QFlex instance, press `Ctrl-A` then `C`. From the prompt, one key additional commands was implemented.
 - `savevm-external [NAME]`: Save an incremental snapshot of the running machine
 
 ### Loading a snapshot in Trace mode
 
-Here we will run QEMU with the argumnets necessary to do trace based simulation. Please change `[NAME]` to match previously saved snapshot:
- 
+Here we will run QEMU with the argumnets necessary to do trace based simulation. 
+
+Please change `[NAME]` to match previously saved snapshot:
+
 ```
 QFLEX_ROOT=<Here get QFlex path>
 HOST_SSH_PORT=2245
@@ -124,5 +127,26 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -nographic
 ```
 
+Execute millions instructions and then save the uArch state for Timing simulation. 
+You can save the snapshot identically to previous stage.
 
-### Snapshot for Timing
+### Run QFlex Timing
+
+```
+QFLEX_ROOT=<Here get QFlex path>
+HOST_SSH_PORT=2245
+$QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
+ -machine virt,gic-version=3 \
+ -smp 1 -m 4G -rtc clock=vm \
+ -drive file=$QFLEX_ROOT/images/qemu-efi.img,format=raw,if=pflash,readonly=on \
+ -drive file=$QFLEX_ROOT/images/varstore.qcow2,if=pflash,readonly=on \
+ -drive file=$QFLEX_ROOT/images/root.qcow2,format=qcow2,if=virtio \
+ -device virtio-net-device,netdev=net1 \
+ -netdev user,id=net1,hostfwd=tcp::$HOST_SSH_PORT-:22 \
+ -qflex mode=timing,core-count=1,$QFLEX_ROOT/flexus/build/libKeenKraken.so,sim-config-path=$QFLEX_ROOT/flexus/user_postloa,debug=dev \
+ -icount shift=0,sleep=on,align=off \
+ -snapvm-external \
+ -loadvm-external [NAME] \
+ -nographic
+```
+Once you have saved the snapshot 
