@@ -127,7 +127,7 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -nographic
 ```
 
-Execute millions instructions and then save the uArch state for Timing simulation. 
+Execute a few millions instructions and then save the uArch state for Timing simulation. 
 You can save the snapshot identically to previous stage.
 
 ### Run QFlex Timing
