@@ -17,6 +17,7 @@
 `git fetch qemu-orig vLAST_VER`
 2. Merge and solve conflicts
 `target/arm/tcg/translate-a64.c` is the most challenging conflict to solve
+3. Make sure you can build with all the `./configure` arguments enabled, and without any
 
 #### Long version
 
