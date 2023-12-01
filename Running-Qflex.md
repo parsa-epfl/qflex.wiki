@@ -146,7 +146,7 @@ $QFLEX_ROOT/qemu/build/qemu-system-aarch64 --cpu max \
  -icount shift=0,sleep=on,align=off \
  -snapvm-external \
  -loadvm-external [NAME] \
- -qflex mode=timing,core-count=1,$QFLEX_ROOT/flexus/build/libKeenKraken.so,sim-config-path=$QFLEX_ROOT/flexus/user_postloa,debug=dev \
+ -qflex mode=timing,core-count=1,$QFLEX_ROOT/flexus/build/libKeenKraken.so,sim-config-path=$QFLEX_ROOT/flexus/user_postload,debug=dev \
  -d nochain -singlestep \
  -nographic
 ```
