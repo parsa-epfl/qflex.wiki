@@ -12,7 +12,7 @@ Requirements:
 
 [NixOS](https://nixos.org/) is a platform that allows reproducible builds and deployments such as you won't need to manage any dependencies for running QFlex. 
 
-Please first clone the qflex main respository (at the moment all branches of `qflex`, `libqflex`, `flexus`, `qemu` need to checkout to `qflex-8.0`):
+Please first clone the qflex main respository (at the moment all branches of `qflex`, `libqflex`, `flexus`, `qemu` need to checkout to `qflex-8.1`):
 ```
 git clone https://github.com/parsa-epfl/qflex.git
 cd qflex
