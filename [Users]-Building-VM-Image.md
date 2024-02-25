@@ -15,6 +15,7 @@ You can either:
 
 *VERY useful links*
 * [Install Alpine Linux in QEMU](https://wiki.alpinelinux.org/wiki/QEMU)
+* [Running an aarch64 image in qemu](https://openqa-bites.github.io/posts/2022/2022-04-13-qemu-aarch64/)
 
 ***
 
