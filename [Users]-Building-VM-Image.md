@@ -12,6 +12,12 @@ You can either:
 
 
 ## Build manually
+
+*VERY useful links*
+* [Install Alpine Linux in QEMU](https://wiki.alpinelinux.org/wiki/QEMU)
+
+***
+
 Building the image manually is similar to setting up an OS on a physical machine. It's a matter of inserting the bootable CD-ROM or USB key.
 
 ### x86\_64
@@ -30,6 +36,8 @@ qemu-system-x86_64 -m 4096 -drive file=ubuntu.qcow2 -cdrom [Ubuntu ISO file]
 ```
 
 Follow the Ubuntu installation prompts, selecting disk space allocation and configuration options. Complete the installation process, shutting down the virtual machine once finished. [For reference](https://realtechtalk.com/QEMU_KVM_How_To_Manually_Create_Basic_Virtual_Machine_VM-2138-articles) 
+
+***
 
 ### aarch64
 
