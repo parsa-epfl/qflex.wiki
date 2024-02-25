@@ -69,5 +69,6 @@ Follow Ubuntu's installation prompts, configuring disk space and system settings
 ## Pre-Backed image
 
 * Debian [arm64-virt](https://people.debian.org/~gio/dqib/)
+* Ubuntu [Cloud Image](https://cloud-images.ubuntu.com/)
 * Arch [Repo](https://gitlab.archlinux.org/archlinux/arch-boxes/), [Packages](https://geo.mirror.pkgbuild.com/images/)
 * CentOS [Packages](https://cloud.centos.org/centos/)
