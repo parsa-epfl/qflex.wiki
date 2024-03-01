@@ -5,11 +5,35 @@ A VM (Virtual Machine) image is a snapshot of a virtual machine's state, compris
 # How to build an image
 
 You can either:
+1. download a pre-baked image
+2. build manually
+3. build automatically
 
-1. build manually
-2. build automatically
-3. download a pre-baked image
+## Pre-Backed image
 
+Using a pre backed image is the simplest way to get started using a VM.
+First, choose an image among the following provider.
+
+### Provider
+* Debian [arm64-virt](https://people.debian.org/~gio/dqib/)
+
+All the next pre-baked image require some modification before being used. The following will set the root password for your image.
+```bash
+ virt-customize -v -a [image name] --root-password password:[new root password]
+
+```
+* Ubuntu [Cloud Image](https://cloud-images.ubuntu.com/)
+* Arch [Repo](https://gitlab.archlinux.org/archlinux/arch-boxes/), [Packages](https://geo.mirror.pkgbuild.com/images/)
+* Fedora [aarch64](https://fedoraproject.org/cloud/download)
+* CentOS [Packages](https://cloud.centos.org/centos/)
+* CirrOS [...disk.img](http://download.cirros-cloud.net/)
+
+### How to run
+```bash
+qemu-system-aarch64 -machine virt -m 2G -cpu max -smp 1 \
+-bios [path to QEMU build dir]/pc-bios//edk2-aarch64-code.fd \
+-drive file=[pre-baked file],if=virtio,format=qcow2
+``` 
 
 ## Build manually
 
@@ -75,9 +99,4 @@ Follow Ubuntu's installation prompts, configuring disk space and system settings
 
 @see [VM Creator](https://github.com/branylagaffe/qemu_vm_creator)
 
-## Pre-Backed image
 
-* Debian [arm64-virt](https://people.debian.org/~gio/dqib/)
-* Ubuntu [Cloud Image](https://cloud-images.ubuntu.com/)
-* Arch [Repo](https://gitlab.archlinux.org/archlinux/arch-boxes/), [Packages](https://geo.mirror.pkgbuild.com/images/)
-* CentOS [Packages](https://cloud.centos.org/centos/)
